@@ -1,0 +1,314 @@
+/* Google-style reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #0B3D2E;
+  --bg-section: #081C15;
+  --gold: #D4AF37;
+  --gold-soft: rgba(212, 175, 55, 0.18);
+  --cream: #F8F4E3;
+  --cream-soft: rgba(248, 244, 227, 0.8);
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 20%),
+    radial-gradient(circle at top left, rgba(248, 244, 227, 0.04), transparent 15%),
+    linear-gradient(to bottom, #0B3D2E, #07271d);
+  color: var(--cream);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Decorative background effect */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+    linear-gradient(45deg, transparent 48%, rgba(212, 175, 55, 0.03) 49%, rgba(212, 175, 55, 0.03) 51%, transparent 52%);
+  background-size: 40px 40px, 120px 120px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Crescent moon */
+body::after {
+  content: "☾";
+  position: fixed;
+  top: 35px;
+  right: 45px;
+  font-size: 4rem;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  opacity: 0.9;
+  z-index: -1;
+}
+
+/* Header */
+header {
+  background: rgba(8, 28, 21, 0.92);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  padding: 28px 20px 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 8px 24px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+.tagline {
+  color: var(--cream-soft);
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+/* Navigation */
+nav {
+  margin-top: 18px;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav ul li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+nav ul li a {
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: 0.3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  background: var(--gold);
+  color: #081C15;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+}
+
+/* Main layout */
+main {
+  width: 90%;
+  max-width: 1150px;
+  margin: 40px auto;
+}
+
+/* Hero section */
+.hero {
+  background:
+    linear-gradient(rgba(8, 28, 21, 0.78), rgba(8, 28, 21, 0.9)),
+    radial-gradient(circle at center, rgba(212, 175, 55, 0.06), transparent 60%);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 24px;
+  padding: 70px 30px;
+  text-align: center;
+  box-shadow: 0 12px 35px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Lantern decorations */
+.hero::before,
+.hero::after {
+  position: absolute;
+  top: 20px;
+  font-size: 2.4rem;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+  opacity: 0.9;
+}
+
+.hero::before {
+  content: "🏮";
+  left: 30px;
+}
+
+.hero::after {
+  content: "🏮";
+  right: 30px;
+}
+
+.hero h2 {
+  font-size: 2.7rem;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: 0 auto;
+  color: var(--cream);
+  font-size: 1.08rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 28px;
+  background: var(--gold);
+  color: #081C15;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+}
+
+/* Page intro */
+.page-intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-intro h2 {
+  color: var(--gold);
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.page-intro p {
+  color: var(--cream-soft);
+}
+
+/* Cards */
+.card-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(8, 28, 21, 0.95), rgba(11, 61, 46, 0.88));
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 20px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 10px 28px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 35%);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--cream);
+}
+
+/* Blog post sections */
+.blog-post {
+  background: linear-gradient(180deg, rgba(8, 28, 21, 0.96), rgba(11, 61, 46, 0.88));
+  margin-bottom: 24px;
+  padding: 28px;
+  border-left: 4px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px var(--shadow);
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.blog-post h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.blog-post p {
+  color: var(--cream);
+}
+
+/* Generic section styling */
+section {
+  margin-bottom: 35px;
+}
+
+/* Footer */
+footer {
+  background: rgba(8, 28, 21, 0.95);
+  color: var(--cream-soft);
+  text-align: center;
+  padding: 18px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .hero {
+    padding: 55px 20px;
+  }
+
+  .hero h2 {
+    font-size: 2.1rem;
+  }
+
+  .hero::before,
+  .hero::after {
+    font-size: 1.8rem;
+    top: 16px;
+  }
+
+  nav ul li {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  body::after {
+    font-size: 3rem;
+    right: 20px;
+  }
+}
